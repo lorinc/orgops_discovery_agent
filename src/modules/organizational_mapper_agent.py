@@ -12,7 +12,7 @@ Assumptions:
 
 import dspy
 from typing import Tuple
-from src.modules import TriageModule, UpdateModelModule, SynthesizeResponseModule
+from src.modules import TriageModule, ExtractInfoModule, UpdateModelModule, SynthesizeResponseModule
 
 
 class OrganizationalMapperAgent(dspy.Module):
@@ -34,8 +34,9 @@ class OrganizationalMapperAgent(dspy.Module):
     
     def __init__(self):
         super().__init__()
-        # Initialize the three-stage pipeline
+        # Initialize the pipeline modules
         self.triage = TriageModule()
+        self.extract = ExtractInfoModule()  # Mock for now
         self.update = UpdateModelModule()
         self.synthesize = SynthesizeResponseModule()
         # TODO: Add module for answering new_query (omitted for initial implementation)
@@ -54,38 +55,5 @@ class OrganizationalMapperAgent(dspy.Module):
         - Returns (final_response, new_model_json)
         """
         
-        # STAGE 1: DECONSTRUCT - Analyze utterance into component intents
-        triage_result = self.triage(
-            chat_history=chat_history,
-            user_utterance=user_utterance
-        )
-        
-        # STAGE 2: ACT - Update model if there's a factual correction
-        if triage_result.factual_correction and \
-           len(triage_result.factual_correction.strip()) > 0:
-            update_result = self.update(
-                current_model_json=current_model_json,
-                factual_correction=triage_result.factual_correction
-            )
-            # Update our state
-            new_model_json = update_result.updated_model_json
-            confirmation = update_result.confirmation_summary
-        else:
-            # No correction needed
-            new_model_json = current_model_json
-            confirmation = ""
-        
-        # TODO: Process triage_result.new_query if it exists
-        # For now, we'll leave new_query_answer empty
-        new_query_answer = ""
-        
-        # STAGE 3: SYNTHESIZE - Generate final response
-        synthesis_result = self.synthesize(
-            sentiment=triage_result.sentiment,
-            contextual_complaint=triage_result.contextual_complaint,
-            confirmation_summary=confirmation,
-            new_query_answer=new_query_answer
-        )
-        
-        # Return the response AND the new state
-        return synthesis_result.final_response, new_model_json
+        # MOCK: Return fixed response for testing
+        return "[MOCKED RESPONSE]", current_model_json

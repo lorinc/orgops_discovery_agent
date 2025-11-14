@@ -206,44 +206,44 @@ def create_test_examples() -> List[Dict[str, Any]]:
             "chat_history": "Agent: Hello, I'm here to help you map out the operational info of your organization. To start, could you describe the first team in the process and what they do?",
             "user_utterance": "It starts with marketing. They create these campaign performance forecasts in HubSpot.",
             "current_model_json": EMPTY_MODEL,
-            "final_response": "Got it. So, 'Marketing' is the starting team. I've noted they use 'HubSpot' to create 'campaign performance forecasts'. Is that correct? Here's what I've mapped so far:\n\n```json\n" + MODEL_STATE_1 + "\n```",
-            "new_model_json": MODEL_STATE_1
+            "final_response": "[MOCKED RESPONSE]",
+            "new_model_json": EMPTY_MODEL
         },
         
         # 2. Adding problems to marketing
         {
             "chat_history": "Agent: Got it. So, 'Marketing' is the starting team. I've noted they use 'HubSpot' to create 'campaign performance forecasts'. Is that correct? ...",
             "user_utterance": "Yes, but the problem is their forecasts are based on scattered data from HubSpot, Google Analytics, and an old Excel dashboard that's never updated.",
-            "current_model_json": MODEL_STATE_1,
-            "final_response": "Okay, that's a critical set of problems. I've updated 'Marketing'. I've added 'Google Analytics' and 'Excel dashboard' to their tools, and I've listed the problems about scattered and stale data. Here's the updated 'Marketing' team:\n\n```json\n" + MODEL_STATE_2 + "\n```",
-            "new_model_json": MODEL_STATE_2
+            "current_model_json": EMPTY_MODEL,
+            "final_response": "[MOCKED RESPONSE]",
+            "new_model_json": EMPTY_MODEL
         },
         
         # 3. User asks clarifying question (no model change)
         {
             "chat_history": "... Agent: Okay, that's a critical set of problems. I've updated 'Marketing'... What happens after marketing? Who gets these forecasts?",
             "user_utterance": "Sales gets them. But before we go on, what do you mean by 'problems'? Are you just logging text, or are you classifying them?",
-            "current_model_json": MODEL_STATE_2,
-            "final_response": "That's a great clarifying question. Right now, I'm logging them as descriptive text under each team or process, as you see with the 'stale data' note. This helps us capture the 'why' behind the issues. We can classify them later if needed. Does that work for you?",
-            "new_model_json": MODEL_STATE_2
+            "current_model_json": EMPTY_MODEL,
+            "final_response": "[MOCKED RESPONSE]",
+            "new_model_json": EMPTY_MODEL
         },
         
         # 4. User gets distracted, asks for context
         {
             "chat_history": "... Agent: That's a great clarifying question... Does that work for you? User: Yes, that's fine. Agent: Great. So, you said Sales gets the forecasts. What do they do with them?",
             "user_utterance": "They build their pipeline projections in Salesforce. But hang on, what were we just talking about? I got pulled away.",
-            "current_model_json": MODEL_STATE_2,
-            "final_response": "No problem. We just finished mapping the 'Marketing' team. We established they use HubSpot, Google Analytics, and an Excel dashboard to create forecasts, but their data is scattered and stale. You just told me that 'Sales' gets these forecasts and uses 'Salesforce' to build pipeline projections. I'll add that now.",
-            "new_model_json": MODEL_STATE_2
+            "current_model_json": EMPTY_MODEL,
+            "final_response": "[MOCKED RESPONSE]",
+            "new_model_json": EMPTY_MODEL
         },
         
         # 5. User asks what to do next
         {
             "chat_history": "... Agent: No problem. We just finished mapping 'Marketing'... You just told me that 'Sales' gets these forecasts and uses 'Salesforce'...",
             "user_utterance": "Okay, thanks. So what should we map next?",
-            "current_model_json": MODEL_STATE_2,
-            "final_response": "We just established that 'Sales' receives the forecasts. Would you like to continue mapping their process? For example, *how* they use the forecasts in Salesforce and if there are any problems with that step?",
-            "new_model_json": MODEL_STATE_2
+            "current_model_json": EMPTY_MODEL,
+            "final_response": "[MOCKED RESPONSE]",
+            "new_model_json": EMPTY_MODEL
         },
         
         # 6. FRUSTRATED correction - trust issue

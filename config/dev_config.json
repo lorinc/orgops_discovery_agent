@@ -1,13 +1,15 @@
 {
+  "environment": "dev",
   "llm": {
+    "provider": "vertex_ai",
     "model": "gemini-2.5-flash",
     "temperature": 0.7,
     "max_tokens": 2000
   },
-  "retriever": {
-    "type": "colbertv2",
-    "index_path": "./data/colbert_index",
-    "k": 5
+  "gcp": {
+    "project_id_env": "GCP_PROJECT_ID",
+    "location_env": "GCP_LOCATION",
+    "credentials_env": "GOOGLE_APPLICATION_CREDENTIALS"
   },
   "evaluation": {
     "metrics": ["accuracy", "f1", "latency"],

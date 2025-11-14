@@ -2,18 +2,19 @@
 Purpose: DSPy LLM configuration for VertexAI/Gemini integration.
 
 Role: Provides helper functions to configure DSPy with VertexAI backend.
-      Handles environment variables and credentials.
+      Uses config files for settings.
 
 Assumptions:
+- Config loaded via config_loader
 - GOOGLE_APPLICATION_CREDENTIALS env var points to service account key
 - GCP_PROJECT_ID and GCP_LOCATION are set in .env
-- GEMINI_MODEL specifies which Gemini model to use
 """
 
 import os
 import dspy
-from typing import Optional
+from typing import Optional, Dict, Any
 from dotenv import load_dotenv
+from src.config.config_loader import load_config, get_gcp_config, get_llm_config
 
 
 def configure_vertexai_lm(
@@ -101,16 +102,38 @@ def configure_vertexai_lm(
 
 def configure_dspy_settings(
     lm: Optional[dspy.LM] = None,
+    config: Optional[Dict[str, Any]] = None,
     **lm_kwargs
 ) -> None:
     """
-    Configure global DSPy settings.
+    Configure global DSPy settings from config file.
     
     Args:
         lm: Pre-configured LM instance, or None to create one
-        **lm_kwargs: Arguments to pass to configure_vertexai_lm if lm is None
+        config: Configuration dict (if None, loads from config file)
+        **lm_kwargs: Override arguments for configure_vertexai_lm
     """
-    if lm is None:
+    # Load config if not provided
+    if config is None and lm is None:
+        config = load_config()
+    
+    # Extract settings from config
+    if config is not None and lm is None:
+        llm_config = get_llm_config(config)
+        gcp_config = get_gcp_config(config)
+        
+        # Merge config with kwargs (kwargs take precedence)
+        merged_kwargs = {
+            'model': llm_config.get('model'),
+            'temperature': llm_config.get('temperature', 0.7),
+            'max_tokens': llm_config.get('max_tokens', 1000),
+            'project_id': gcp_config.get('project_id'),
+            'location': gcp_config.get('location')
+        }
+        merged_kwargs.update(lm_kwargs)
+        
+        lm = configure_vertexai_lm(**merged_kwargs)
+    elif lm is None:
         lm = configure_vertexai_lm(**lm_kwargs)
     
     if lm is not None:
