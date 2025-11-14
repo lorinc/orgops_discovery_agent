@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+.env.*
+*.env
+
+# Data
+data/
+*.db
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# DSPy cache
+.dspy_cache/
+
+# External interim inputs (working notes, research)
+.external_interim_inputs/
+
+# Task summaries (session-specific documentation)
+docs/task_summaries/
+
+# Sensitive Infrastructure Files
+.old_project
+infrastructure/old_deployment/
+infrastructure/.env*
+infrastructure/*.env
+**/keys/
+**/*-key.json
+**/*credentials*.json
+**/*secret*
+.firebaserc
+firebase.json
+
+# Infrastructure documentation with sensitive data
+infrastructure/GCP_INFRASTRUCTURE.md
+infrastructure/INFRASTRUCTURE_INVENTORY.md
+infrastructure/SETUP_SUMMARY.md

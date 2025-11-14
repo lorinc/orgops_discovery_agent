@@ -1,0 +1,20 @@
+{
+  "llm": {
+    "model": "gemini-2.5-flash",
+    "temperature": 0.7,
+    "max_tokens": 2000
+  },
+  "retriever": {
+    "type": "colbertv2",
+    "index_path": "./data/colbert_index",
+    "k": 5
+  },
+  "evaluation": {
+    "metrics": ["accuracy", "f1", "latency"],
+    "verbose": true
+  },
+  "logging": {
+    "level": "DEBUG",
+    "output_file": "logs/evaluation.log"
+  }
+}
