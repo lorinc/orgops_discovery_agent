@@ -1,0 +1,73 @@
+{
+  "outputs": [
+    {
+      "id": "campaign_performance_forecasts",
+      "name": "Campaign performance forecasts",
+      "owner": null,
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "personas": [
+    {
+      "id": "marketing_team",
+      "name": "Marketing Team",
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "tool_functions": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "tool_type": "software",
+      "exists": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "google_analytics",
+      "name": "Google Analytics",
+      "tool_type": "software",
+      "exists": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "excel_dashboard",
+      "name": "Excel Dashboard",
+      "tool_type": "software",
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "steps": [],
+  "processes": [],
+  "activities": [
+    {
+      "id": "create_campaign_forecasts",
+      "name": "Create campaign performance forecasts",
+      "produces": "campaign_performance_forecasts",
+      "performed_by": "marketing_team",
+      "uses_tool": "hubspot",
+      "depends_on_output": null,
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "qualities": [
+    {
+      "id": "forecast_data_scattered",
+      "name": "Forecast data scattered",
+      "description": "Forecasts are based on historical data that's scattered across three different tools.",
+      "affects_entity_id": "campaign_performance_forecasts",
+      "affects_entity_type": "output"
+    },
+    {
+      "id": "excel_dashboard_unmaintained",
+      "name": "Excel Dashboard Unmaintained",
+      "description": "Old Excel dashboard that nobody maintains anymore.",
+      "affects_entity_id": "excel_dashboard",
+      "affects_entity_type": "tool_function"
+    }
+  ],
+  "depends_on_relationships": []
+}

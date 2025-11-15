@@ -1,0 +1,80 @@
+{
+  "outputs": [
+    {
+      "id": "campaign_performance_forecasts",
+      "name": "Campaign performance forecasts",
+      "owner": "marketing_team",
+      "exists": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "historical_data",
+      "name": "Historical data",
+      "owner": null,
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "personas": [
+    {
+      "id": "marketing_team",
+      "name": "Marketing",
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "tool_functions": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "tool_type": "software",
+      "exists": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "google_analytics",
+      "name": "Google Analytics",
+      "tool_type": "software",
+      "exists": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "excel_dashboard",
+      "name": "Excel Dashboard",
+      "tool_type": "software",
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "steps": [],
+  "processes": [],
+  "activities": [
+    {
+      "id": "create_campaign_performance_forecasts",
+      "name": "Create campaign performance forecasts",
+      "produces": "campaign_performance_forecasts",
+      "performed_by": "marketing_team",
+      "uses_tool": "hubspot",
+      "depends_on_output": "historical_data",
+      "exists": true,
+      "is_synthetic": false
+    }
+  ],
+  "qualities": [
+    {
+      "id": "scattered_historical_data",
+      "name": "Scattered historical data",
+      "description": "Historical data is scattered across three different tools.",
+      "affects_entity_id": "historical_data",
+      "affects_entity_type": "output"
+    },
+    {
+      "id": "unmaintained_excel_dashboard",
+      "name": "Unmaintained Excel dashboard",
+      "description": "Old Excel dashboard is not maintained anymore.",
+      "affects_entity_id": "excel_dashboard",
+      "affects_entity_type": "tool_function"
+    }
+  ],
+  "depends_on_relationships": []
+}

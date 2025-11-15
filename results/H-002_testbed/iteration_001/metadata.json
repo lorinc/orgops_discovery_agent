@@ -1,0 +1,19 @@
+{
+  "iteration": 1,
+  "timestamp": "2025-11-14T21:04:59.791005",
+  "entity_counts": {
+    "outputs": 1,
+    "personas": 1,
+    "activities": 1,
+    "tool_functions": 3,
+    "qualities": 2,
+    "steps": 0,
+    "processes": 0
+  },
+  "code_files": [
+    "code_snapshot/basic_extractor.py",
+    "code_snapshot/graph_converter.py",
+    "code_snapshot/extraction_testbed.py"
+  ],
+  "rollback_instructions": "To rollback to iteration 1: cp results/H-002_testbed/iteration_001/code_snapshot/* src/modules/ && cp results/H-002_testbed/iteration_001/code_snapshot/graph_converter.py src/testbed/ && cp results/H-002_testbed/iteration_001/code_snapshot/extraction_testbed.py src/testbed/"
+}

@@ -400,6 +400,99 @@ Cascading Failures Scenario (Marketing → Sales → Production)
 
 ---
 
+## Session: 2024-11-14 (Continued - H-001 Conclusion & H-002 Planning)
+
+### What We Tried
+- Reviewed ExtractModule design materials from Gemini
+- Wrapped up H-001 with early conclusion
+- Created H-002 hypothesis for knowledge extraction
+
+### Key Decisions
+- **H-001 Early Conclusion:** DSPy proven potent for atomic modularity, defer full optimization
+- **H-002 Scope:** Complete ODG canonical model extraction (7 entities + mandatory closure)
+  - **7 Entities:** OUTPUT, PERSONA, TOOL_FUNCTION, ACTIVITY, STEP, PROCESS, QUALITY
+  - **Mandatory relationships:** PRODUCES, PERFORMED_BY, USES_TOOL, EXECUTES, PART_OF
+  - **Optional relationships:** DEPENDS_ON (with propagation_factor)
+  - **Mandatory closure:** Synthetic entities when mandatory links missing
+  - **OUT OF SCOPE:** U+D, QUALITY traceability, quality propagation, KIND_OF, optimization
+- **Success criteria:** Complete organizational graph adhering to ODG canonical model with 100% closure compliance
+- **Validation:** Graph visualization + closure validation + verbose logging
+
+### Results
+- H-001 moved to Completed Hypotheses
+  - Key finding: Atomic modularity works even unoptimized
+  - 60% model accuracy, 100% query detection on dev set
+- H-002 created: Complete ODG canonical model extraction
+  - 7 entities: OUTPUT, PERSONA, TOOL_FUNCTION, ACTIVITY, STEP, PROCESS, QUALITY
+  - Mandatory closure: All activities must have PRODUCES, PERFORMED_BY, USES_TOOL, EXECUTES links
+  - Synthetic entities: Placeholders when mandatory links missing (is_synthetic=True, exists=False)
+  - IN SCOPE: C+R, all mandatory relationships, DEPENDS_ON, closure enforcement, entity matching, triage, graph viz
+  - OUT OF SCOPE: U+D, QUALITY traceability, quality propagation, KIND_OF, optimization
+  - Success: 100% closure compliance + ≥80% entity F1 + ≥75% relationship F1
+- Created `.external_interim_inputs/ExtractModule/README.md`
+  - Design materials organized
+  - Pydantic-first extraction pattern documented
+
+### Next Steps
+1. **Copy ODG Pydantic models** from docs/ODG_canonical_model.py to src/models/
+2. **Simplify for H-002 scope** (defer QUALITY traceability, KIND_OF relationships)
+3. **Implement TriageIntentSignature** (NEW_INFO vs META_TALK filtering)
+4. **Implement ExtractGraphSignature** with OperationalGraph output (all 7 entities)
+5. **Implement closure enforcement logic** (synthetic entity creation for mandatory links)
+6. **Integrate graph visualization** (copy st-link-analysis components from old project)
+7. **Create test cases** from USER_STORY_CASCADING_FAILURES.md with gold annotations
+8. **Test one-shot extraction** (single utterance → complete graph with closure)
+9. **Test multi-step extraction** (entity matching + incremental graph building)
+10. **Validate closure compliance** (all activities have mandatory links)
+11. **Validate with visualization** (rendered graph matches expected structure)
+12. **Evaluate H-002** against success criteria (100% closure + ≥80% entity F1 + ≥75% relationship F1)
+
+---
+
+## Session: 2024-11-14 (Continued - H-002 Testbed Creation)
+
+### What We Tried
+- Reviewed new test data files (NotebookML extraction test data + testbed recommendations)
+- Updated ExtractModule README with complete file inventory
+- Created human-in-the-loop extraction testbed
+
+### Key Decisions
+- **Shift from test-first to human-in-the-loop approach**
+  - Build testbed for extraction + visualization
+  - Start with basic tasks, validate visually, increase complexity iteratively
+  - User validates output via graph visualization
+- **Testbed layout**: Chat (33%) + Graph visualization (66%)
+- **Audit trail**: Each iteration saves conversation, model state, code, visualization
+- **Complexity progression**: Basic → Closure → Multi-step → Meta-talk → QUALITY → DEPENDS_ON
+
+### Results
+- Created `src/testbed/extraction_testbed.py`
+  - Streamlit app with chat interface and graph visualization placeholder
+  - Session state management (chat history, current model, iteration count)
+  - Audit trail system (saves to `results/H-002_testbed/iteration_NNN/`)
+  - Entity count metrics and JSON viewer
+- Created `run_testbed.sh` launcher script
+- Created `results/H-002_testbed/` directory structure
+- Updated ExtractModule README with:
+  - ODG canonical model files (md, py, ERD)
+  - Test data files (NotebookML test cases + recommendations)
+  - Test-driven development principles
+  - Critical test data requirements
+
+### Next Steps
+1. **Copy graph visualization components** from `.old_project/sandbox/context_extraction_redesign/graph_visualization/`
+2. **Integrate st-link-analysis** into testbed (right column)
+3. **Implement basic extraction** (Persona, Activity, Output, Tool - no closure yet)
+4. **Test with simple examples** ("Marketing creates forecasts in HubSpot")
+5. **Add mandatory closure** (synthetic STEP/PROCESS)
+6. **Add multi-step extraction** (entity matching across turns)
+7. **Add meta-talk filtering** (Triage module)
+8. **Add QUALITY entities** (with traceability)
+9. **Add DEPENDS_ON relationships** (with propagation_factor)
+10. **Validate against H-002 success criteria** (visual + metrics)
+
+---
+
 ## Session: [YYYY-MM-DD]
 
 ### What We Tried

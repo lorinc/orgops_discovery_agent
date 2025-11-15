@@ -1,0 +1,12 @@
+[
+  {
+    "role": "user",
+    "content": "So it starts with marketing. They create these campaign performance forecasts in HubSpot - you know, expected leads per campaign, conversion estimates, that kind of thing. The problem is, their forecasts are based on historical data that's scattered across three different tools. Some of it lives in HubSpot, some in Google Analytics, and some in this old Excel dashboard that nobody maintains anymore.",
+    "timestamp": "2025-11-14T21:06:53.373740"
+  },
+  {
+    "role": "system",
+    "content": "\u2705 Extracted 9 entities: 1 personas, 1 activities, 2 outputs, 3 tools, 2 quality issues",
+    "timestamp": "2025-11-14T21:07:14.976868"
+  }
+]

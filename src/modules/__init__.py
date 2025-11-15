@@ -11,6 +11,18 @@ from .synthesize_response_module import SynthesizeResponseModule
 from .response_metric_module import ResponseMetricModule
 from .organizational_mapper_agent import OrganizationalMapperAgent
 
+# H-002 Basic Extraction Module
+from .basic_extractor import (
+    BasicExtractor,
+    BasicGraph,
+    BasicPersona,
+    BasicToolFunction,
+    BasicOutput,
+    BasicActivity,
+    BasicQuality,
+    extract_from_text,
+)
+
 __all__ = [
     'TriageModule',
     'ExtractInfoModule',
@@ -18,4 +30,13 @@ __all__ = [
     'SynthesizeResponseModule',
     'ResponseMetricModule',
     'OrganizationalMapperAgent',
+    # H-002
+    'BasicExtractor',
+    'BasicGraph',
+    'BasicPersona',
+    'BasicToolFunction',
+    'BasicOutput',
+    'BasicActivity',
+    'BasicQuality',
+    'extract_from_text',
 ]
